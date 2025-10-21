@@ -1,0 +1,23 @@
+from datetime import datetime
+
+def birthday_countdown(birth_month, birth_day):
+    today = datetime.now()
+    this_year = today.year
+    try:
+        birthday = datetime(this_year, birth_month, birth_day)
+    except ValueError:
+
+        birthday = datetime(this_year, 2, 28)
+
+    if birthday < today:
+        birthday = datetime(this_year + 1, birth_month, birth_day)
+    
+    days_left = (birthday - today).days
+    week_day = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][birthday.weekday()]
+    
+    print(f"🎂 生日倒计时提醒 🎂")
+    print(f"当前日期：{today.strftime('%Y年%m月%d日')}")
+    print(f"你的生日：{birthday.strftime('%Y年%m月%d日')}（{week_day}）")
+    print(f"距离生日还有：{days_left} 天")
+
+birthday_countdown(birth_month=12, birth_day=4)
