@@ -1,23 +1,29 @@
-from datetime import datetime
-
-def birthday_countdown(birth_month, birth_day):
-    today = datetime.now()
-    this_year = today.year
-    try:
-        birthday = datetime(this_year, birth_month, birth_day)
-    except ValueError:
-
-        birthday = datetime(this_year, 2, 28)
-
-    if birthday < today:
-        birthday = datetime(this_year + 1, birth_month, birth_day)
-    
-    days_left = (birthday - today).days
-    week_day = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"][birthday.weekday()]
-    
-    print(f"🎂 生日倒计时提醒 🎂")
-    print(f"当前日期：{today.strftime('%Y年%m月%d日')}")
-    print(f"你的生日：{birthday.strftime('%Y年%m月%d日')}（{week_day}）")
-    print(f"距离生日还有：{days_left} 天")
-
-birthday_countdown(birth_month=12, birth_day=4)
+ef birthday_countdown(birth_month, birth_day):
+     # Get current date and time
+     today = datetime.now()
+     # Get the current year to calculate this year's birthday (or next year if passed)
+     current_year = today.year
+     
+     try:
+         # Try to create a datetime object for this year's birthday
+         birthday = datetime(current_year, birth_month, birth_day)
+     except ValueError:
+         # Special handling for Feb 29: use Feb 28 in non-leap years
+         birthday = datetime(current_year, 2, 28)
+     
+     # If this year's birthday has passed, calculate next year's birthday
+     if birthday < today:
+         birthday = datetime(current_year + 1, birth_month, birth_day)
+     
+     # Calculate days remaining and the day of the week for the birthday
+     days_remaining = (birthday - today).days
+     # Map weekday() result (0=Monday, 6=Sunday) to English day names
+     week_day = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][birthday.weekday()]
+     
+     # Print countdown result
+     print(f"🎂 Birthday Countdown Reminder 🎂")
+     print(f"Current Date: {today.strftime('%Y-%m-%d')}")
+     print(f"Your Birthday: {birthday.strftime('%Y-%m-%d')} ({week_day})")
+     print(f"Days Until Birthday: {days_remaining} days")
+ # Update the values below to your birthday (month/day)
+ birthday_countdown(birth_month=12, birth_day=4)
